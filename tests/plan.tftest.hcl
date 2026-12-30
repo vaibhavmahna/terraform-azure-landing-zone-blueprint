@@ -45,13 +45,13 @@ run "tiers_only_accept_the_tier_in_front" {
     resource_group_name = "rg-test"
     location            = "canadacentral"
     environment         = "dev"
-    subnet_ids          = { web = "web", app = "app", data = "data" }
+    subnet_ids = {
+      web  = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-test/providers/Microsoft.Network/virtualNetworks/vnet/subnets/web"
+      app  = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-test/providers/Microsoft.Network/virtualNetworks/vnet/subnets/app"
+      data = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-test/providers/Microsoft.Network/virtualNetworks/vnet/subnets/data"
+    }
     subnet_cidrs        = { web = "10.0.1.0/24", app = "10.0.2.0/24", data = "10.0.3.0/24" }
     tags                = {}
-  }
-
-  override_resource {
-    target = azurerm_network_security_group.tier
   }
 
   assert {
