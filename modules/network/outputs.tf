@@ -1,5 +1,15 @@
-output "vnet_id" { value = azurerm_virtual_network.vnet.id }
-output "vnet_name" { value = azurerm_virtual_network.vnet.name }
-output "web_subnet_id" { value = azurerm_subnet.web.id }
-output "app_subnet_id" { value = azurerm_subnet.app.id }
-output "data_subnet_id" { value = azurerm_subnet.data.id }
+output "vnet_id" {
+  value = azurerm_virtual_network.vnet.id
+}
+
+output "vnet_name" {
+  value = azurerm_virtual_network.vnet.name
+}
+
+output "subnet_ids" {
+  value = { for tier, subnet in azurerm_subnet.tier : tier => subnet.id }
+}
+
+output "subnet_cidrs" {
+  value = local.subnet_cidrs
+}

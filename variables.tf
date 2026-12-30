@@ -1,23 +1,28 @@
 variable "location" {
   type        = string
-  description = "Azure Region for infrastructure deployment"
-  default     = "eastus"
+  description = "Azure region for the deployment"
+  default     = "canadacentral"
 }
 
 variable "environment" {
   type        = string
-  description = "Deployment Environment (dev, staging, prod)"
+  description = "Deployment environment"
   default     = "prod"
+
+  validation {
+    condition     = contains(["dev", "staging", "prod"], var.environment)
+    error_message = "environment must be dev, staging or prod."
+  }
 }
 
 variable "resource_group_name" {
   type        = string
-  description = "Name of the Resource Group"
+  description = "Name of the resource group"
   default     = "rg-landingzone-prod"
 }
 
 variable "vnet_cidr" {
   type        = string
-  description = "CIDR block for Virtual Network"
+  description = "CIDR block for the virtual network"
   default     = "10.0.0.0/16"
 }

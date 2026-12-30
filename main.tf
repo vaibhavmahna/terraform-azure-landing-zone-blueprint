@@ -1,9 +1,14 @@
 terraform {
   required_version = ">= 1.5.0"
+
   required_providers {
     azurerm = {
       source  = "hashicorp/azurerm"
-      version = "~> 3.80.0"
+      version = "~> 3.116"
+    }
+    random = {
+      source  = "hashicorp/random"
+      version = "~> 3.6"
     }
   }
 }
@@ -12,14 +17,17 @@ provider "azurerm" {
   features {}
 }
 
-resource "azurerm_resource_group" "rg" {
-  name     = var.resource_group_name
-  location = var.location
-
+locals {
   tags = {
     Environment = var.environment
     ManagedBy   = "Terraform"
   }
+}
+
+resource "azurerm_resource_group" "rg" {
+  name     = var.resource_group_name
+  location = var.location
+  tags     = local.tags
 }
 
 module "network" {
@@ -28,6 +36,7 @@ module "network" {
   location            = azurerm_resource_group.rg.location
   environment         = var.environment
   vnet_cidr           = var.vnet_cidr
+  tags                = local.tags
 }
 
 module "security" {
@@ -35,9 +44,9 @@ module "security" {
   resource_group_name = azurerm_resource_group.rg.name
   location            = azurerm_resource_group.rg.location
   environment         = var.environment
-  web_subnet_id       = module.network.web_subnet_id
-  app_subnet_id       = module.network.app_subnet_id
-  data_subnet_id      = module.network.data_subnet_id
+  subnet_ids          = module.network.subnet_ids
+  subnet_cidrs        = module.network.subnet_cidrs
+  tags                = local.tags
 }
 
 module "storage" {
@@ -46,5 +55,6 @@ module "storage" {
   location            = azurerm_resource_group.rg.location
   environment         = var.environment
   vnet_id             = module.network.vnet_id
-  data_subnet_id      = module.network.data_subnet_id
+  data_subnet_id      = module.network.subnet_ids["data"]
+  tags                = local.tags
 }

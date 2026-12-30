@@ -1,6 +1,6 @@
 variable "resource_group_name" { type = string }
 variable "location" { type = string }
 variable "environment" { type = string }
-variable "web_subnet_id" { type = string }
-variable "app_subnet_id" { type = string }
-variable "data_subnet_id" { type = string }
+variable "subnet_ids" { type = map(string) }
+variable "subnet_cidrs" { type = map(string) }
+variable "tags" { type = map(string) }
