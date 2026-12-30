@@ -26,3 +26,21 @@ variable "vnet_cidr" {
   description = "CIDR block for the virtual network"
   default     = "10.0.0.0/16"
 }
+
+variable "hub_vnet_cidr" {
+  type        = string
+  description = "CIDR block for the hub network. Must not overlap vnet_cidr"
+  default     = "10.100.0.0/22"
+}
+
+variable "log_retention_days" {
+  type        = number
+  description = "Days to keep logs in Log Analytics"
+  default     = 30
+}
+
+variable "allowed_locations" {
+  type        = list(string)
+  description = "Azure regions that resources in the landing zone may use"
+  default     = ["canadacentral", "canadaeast"]
+}

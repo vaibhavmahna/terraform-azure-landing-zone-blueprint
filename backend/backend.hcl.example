@@ -1,0 +1,7 @@
+# Copy to backend/backend.hcl and fill in your own values.
+# Uses Entra ID authentication, so no storage keys are needed.
+resource_group_name  = "rg-terraform-state"
+storage_account_name = "<your-state-storage-account>"
+container_name       = "tfstate"
+key                  = "landingzone.tfstate"
+use_azuread_auth     = true

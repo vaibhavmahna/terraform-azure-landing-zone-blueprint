@@ -30,3 +30,6 @@ jobs:
 
       - name: Validate
         run: terraform validate
+
+      - name: Plan tests (mocked Azure)
+        run: terraform test

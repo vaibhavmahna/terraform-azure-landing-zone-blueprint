@@ -4,4 +4,4 @@
 *.tfplan
 *.tfvars
 !terraform.tfvars.example
-backend.tf
+backend/backend.hcl
